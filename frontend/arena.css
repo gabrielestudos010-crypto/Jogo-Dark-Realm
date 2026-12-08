@@ -1,0 +1,150 @@
+/* =======================================================
+   VARIÁVEIS GLOBAIS
+   Centraliza medidas e cores usadas em vários lugares.
+   Se o tamanho da arena mudar, troque só aqui
+   (lembrando de manter os mesmos valores em arena.js,
+   nas constantes LARGURA_ARENA / ALTURA_ARENA).
+======================================================= */
+:root {
+  --largura-arena: 800px;
+  --altura-arena: 750px;
+  --tamanho-personagem: 40px;
+
+  --cor-moldura: #3d2314; /* marrom escuro, tipo madeira */
+  --cor-fundo-pagina: #1b120c;
+  --cor-texto: #f1e6d8;
+  --cor-vida-cheia: #7cbf6b;
+}
+
+/* =======================================================
+   RESET BÁSICO / PÁGINA
+======================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  background-color: var(--cor-fundo-pagina);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--cor-texto);
+}
+
+/* =======================================================
+   PAINEL DE STATUS (placar / vida dos jogadores)
+======================================================= */
+#painel {
+  width: var(--largura-arena);
+  display: flex;
+  justify-content: space-between;
+}
+
+.jogador-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.jogador-info .nome {
+  font-weight: bold;
+}
+
+.jogador-info .vida {
+  color: var(--cor-vida-cheia);
+}
+
+/* =======================================================
+   ARENA
+   position: relative é o que permite os personagens
+   (position: absolute) se moverem livremente dentro dela.
+======================================================= */
+#arena {
+  width: var(--largura-arena);
+  height: var(--altura-arena);
+  position: relative;
+  overflow: hidden;
+
+  /* Imagem de fundo medieval */
+  background-image: url("img/forte.jpeg");
+  background-size: cover;
+  background-position: center;
+
+  /* Moldura da arena */
+  border: 8px solid var(--cor-moldura);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* =======================================================
+   PERSONAGENS
+   Regras comuns ficam em ".personagem"; cada jogador só
+   define a própria imagem e a posição inicial.
+   A posição inicial em CSS é só o "estado 0"; quem controla
+   o movimento de fato é o arena.js.
+======================================================= */
+.personagem {
+  width: var(--tamanho-personagem);
+  height: var(--tamanho-personagem);
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated; /* mantém nitidez em sprites pequenos */
+}
+
+#joaqui {
+  background-image: url("img/menino1_40x40.jpg");
+  left: 100px;
+  top: 250px;
+}
+
+#pedro {
+  background-image: url("img/goblim.jpg");
+  left: 650px;
+  top: 150px;
+}
+
+/* =======================================================
+   MENSAGEM DE FIM DE JOGO
+   Fica por cima da arena quando um jogador perde toda a vida.
+======================================================= */
+#mensagem-fim {
+  position: absolute;
+  inset: 0; /* ocupa a arena inteira */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--cor-texto);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Classe utilitária: some com qualquer elemento sem remover do HTML */
+.escondido {
+  display: none;
+}
+
+/* =======================================================
+   INSTRUÇÕES
+======================================================= */
+#instrucoes {
+  width: var(--largura-arena);
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+#instrucoes p {
+  margin: 0;
+}

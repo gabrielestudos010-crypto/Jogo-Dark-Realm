@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena Medieval</title>
+
+    <!-- Folha de estilos do jogo -->
+    <link rel="stylesheet" href="arena.css" />
+  </head>
+  <body>
+    <!-- ======================================================
+       PAINEL DE STATUS
+       Mostra informações do jogo (placar, vidas, etc).
+       Os valores aqui são só de exemplo e podem futuramente
+       ser preenchidos pelo backend em Python via JS (ver
+       função atualizarPainel() em arena.js).
+  ======================================================= -->
+    <div id="painel">
+      <div class="jogador-info" id="info-joaqui">
+        <span class="nome">Joaquim</span>
+        <span class="vida" id="vida-joaqui">100</span>
+      </div>
+
+      <div class="jogador-info" id="info-pedro">
+        <span class="nome">Pedro</span>
+        <span class="vida" id="vida-pedro">100</span>
+      </div>
+    </div>
+
+    <!-- ======================================================
+       ARENA DE JOGO
+       Contém os dois personagens que se movem dentro dela.
+       Todo o posicionamento é feito via JavaScript (arena.js),
+       alterando "left" e "top" de cada personagem.
+  ======================================================= -->
+    <div id="arena">
+      <div id="joaqui" class="personagem"></div>
+      <div id="pedro" class="personagem"></div>
+
+      <!-- Mensagem de fim de jogo. Fica escondida (ver CSS) até que a
+         vida de algum jogador chegue a zero (ver verificarFimDeJogo()
+         em arena.js). -->
+      <div id="mensagem-fim" class="escondido"></div>
+    </div>
+
+    <!-- ======================================================
+       INSTRUÇÕES DE CONTROLE (visível para o jogador)
+  ======================================================= -->
+    <div id="instrucoes">
+      <p><strong>Joaquim:</strong> W A S D</p>
+      <p><strong>Pedro:</strong> setas do teclado (↑ ↓ ← →) ou 4 5 6 8</p>
+    </div>
+
+    <!-- Lógica do jogo -->
+    <script src="arena.js"></script>
+  </body>
+</html>
