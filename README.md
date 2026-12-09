@@ -131,9 +131,3 @@ hospedado pelo XAMPP.
 - **Erro dizendo que a tabela ou o banco não existe:** o passo 2
   (importar `banco_dados.sql`) não foi feito ainda.
 
-## Possíveis próximos passos
-
-- Sistema de ataque (não só dano por encostar).
-- Botão para chamar `/reiniciar` sem precisar recarregar a página.
-- Tela de placar consumindo a rota `/placar`.
-- Diferentes personagens/imagens selecionáveis.
